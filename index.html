@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System - C++ Project</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    
+    <header class="hero">
+        <h1>Attendance Management System</h1>
+        <p>A C++ Based Automated Attendance Tracking Solution</p>
+    </header>
+
+    <!-- ---------------------- Problem Statement ---------------------- -->
+    <section class="section">
+        <h2>Problem Statement</h2>
+        
+        <div class="two-col">
+            <div class="card">
+                <h3>The Challenge</h3>
+                <ul class="list">
+                    <li><i class="fa-regular fa-clock"></i> Manual attendance tracking is time-consuming and error-prone</li>
+                    <li><i class="fa-solid fa-calculator"></i> Calculating attendance percentages requires additional effort</li>
+                    <li><i class="fa-solid fa-rotate-left"></i> Maintaining historical records becomes increasingly difficult</li>
+                    <li><i class="fa-solid fa-magnifying-glass"></i> Inefficient identification of students below the 75% threshold</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Our Solution</h3>
+                <p>
+                    An automated system that records, calculates, and stores attendance 
+                    data with minimal user intervention.
+                </p>
+                <img src="sample_cli.png" alt="CLI Screenshot" class="small-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------------------- System Design ---------------------- -->
+    <section class="section alt">
+        <h2>System Design</h2>
+
+        <h3>Architecture Overview</h3>
+        <div class="vertical-list">
+            <div class="v-item">1. Student Registration Module</div>
+            <div class="v-item">2. Attendance Recording Module</div>
+            <div class="v-item">3. Data Persistence Layer</div>
+            <div class="v-item">4. Report Generation Module</div>
+            <div class="v-item">5. Attendance Correction Interface</div>
+        </div>
+
+        <h3 style="margin-top: 40px;">Data Flow</h3>
+        <div class="flow-grid">
+            <div class="flow-box">Student Registration</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">Database Storage</div>
+
+            <div class="flow-box">Subject Selection</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">Attendance Recording</div>
+
+            <div class="flow-box">Attendance Data</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">Date-Stamped Files</div>
+
+            <div class="flow-box">Attendance Records</div>
+            <div class="arrow">→</div>
+            <div class="flow-box">Compliance Reports</div>
+        </div>
+    </section>
+
+    <!-- ---------------------- How It Works ---------------------- -->
+    <section class="section">
+        <h2>How It Works</h2>
+
+        <div class="four-col">
+            <div class="step-card">
+                <span class="step-num">1</span>
+                <h3>Initialization</h3>
+                <ul>
+                    <li>Load existing student records</li>
+                    <li>Prepare data structures</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Attendance Recording</h3>
+                <ul>
+                    <li>Select subject from predefined list</li>
+                    <li>Mark attendance for each student</li>
+                    <li>Automatic date stamping</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">3</span>
+                <h3>Data Storage</h3>
+                <ul>
+                    <li>Save to subject & date-specific files</li>
+                    <li>Update internal attendance records</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">4</span>
+                <h3>Reporting</h3>
+                <ul>
+                    <li>Calculate attendance percentages</li>
+                    <li>Determine classes needed for 75% compliance</li>
+                    <li>Generate formatted reports</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------------------- Code Snippet ---------------------- -->
+    <section class="section alt">
+        <h2>Sample Code Snippet</h2>
+
+        <pre class="code-block">
+void takeAttendance() {
+    time_t t = time(0);
+    tm *now = localtime(&t);
+    string date = to_string(now->tm_year + 1900) + "-" +
+                  to_string(now->tm_mon + 1) + "-" +
+                  to_string(now->tm_mday);
+
+    string filename = "attendance_CPP_" + date + ".txt";
+    ofstream file(filename);
+
+    for (auto &s : students) {
+        string status;
+        cout << "Roll No: " << s.rollNo << " Name: " << s.name
+             << " (present/absent): ";
+        cin >> status;
+        file << s.rollNo << " " << s.name << " " << status << endl;
+    }
+}
+        </pre>
+
+        <h3>Key Features</h3>
+        <ul class="key-list">
+            <li>Automatic date extraction using system time</li>
+            <li>Dynamic file naming with date stamps</li>
+            <li>Streamlined input/output handling</li>
+            <li>Direct storage of attendance data with student info</li>
+        </ul>
+    </section>
+
+    <!-- ---------------------- Team ---------------------- -->
+    <section class="section">
+        <h2>Team Members</h2>
+        <ul class="team-list">
+            <li>M. Pavan – AP24110011412</li>
+            <li>T. Akhil – AP24110011441</li>
+            <li>D. Premesh – AP24110011442</li>
+            <li>B. Sai Atharv – AP24110011336</li>
+            <li>R. Divyatej – AP24110011515</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2025 Attendance Management System | C++ Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
