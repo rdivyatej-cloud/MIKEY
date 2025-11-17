@@ -1,165 +1,52 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f5f8fc; color: #222; }
 
-body {
-    background: #f7f9fc;
-    color: #213547;
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0a2a43; padding: 15px 40px; position: sticky; top: 0;
 }
+nav .logo { color: white; font-size: 22px; font-weight: bold; }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav ul li a { color: white; font-size: 15px; text-decoration: none; }
+nav ul li a:hover { color: #82d2ff; }
 
-/* Header */
-.hero {
-    text-align: center;
-    padding: 70px 20px;
-    background: #134e6f;
+header {
+    text-align: center; padding: 70px 20px;
+    background: linear-gradient(to right, #0a2a43, #15587a);
     color: white;
 }
 
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
+section {
+    padding: 60px 12%; 
+}
+h2 { font-size: 30px; color: #0a2a43; margin-bottom: 25px; text-align: center; }
+
+ul { margin-left: 20px; }
+ul li { margin: 8px 0; }
+
+.box-container { display: flex; gap: 20px; flex-wrap: wrap; }
+.box {
+    background: white; padding: 25px; border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.08); flex: 1; min-width: 280px;
 }
 
-/* Section */
-.section {
-    padding: 60px 8%;
+pre {
+    background: #1e1e1e; color: #d1d1d1; padding: 25px; border-radius: 8px;
+    overflow-x: auto; font-size: 14px;
 }
 
-.section h2 {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 20px;
+.output-box {
+    background: white; padding: 20px; border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.1); width: fit-content; margin: auto;
+    font-family: monospace;
 }
 
-.section.alt {
-    background: #eef4f7;
-}
-
-/* Cards */
-.two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
-
-.list li {
-    margin: 12px 0;
-    font-size: 16px;
-}
-
-.small-img {
-    width: 100%;
-    margin-top: 20px;
-    border-radius: 10px;
-}
-
-/* Architecture */
-.vertical-list {
-    width: 70%;
-    margin: auto;
-}
-
-.v-item {
-    background: white;
-    padding: 15px 20px;
-    margin: 8px 0;
-    border-radius: 8px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-}
-
-/* Flow diagram */
-.flow-grid {
-    margin-top: 25px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 20px;
-    align-items: center;
-}
-
-.flow-box {
-    padding: 15px 20px;
-    background: white;
-    border-radius: 8px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.arrow {
-    text-align: center;
-    font-size: 24px;
-}
-
-/* Steps */
-.four-col {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-}
-
-.step-card {
-    padding: 25px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
-
-.step-num {
-    font-size: 28px;
-    font-weight: bold;
-    color: #134e6f;
-}
-
-/* Code */
-.code-block {
-    background: #1a1a1a;
-    color: #d4d4d4;
-    padding: 20px;
-    border-radius: 10px;
-    overflow-x: auto;
-    margin-bottom: 30px;
-}
-
-/* Key features */
-.key-list li {
-    margin: 10px 0;
-}
-
-/* team */
-.team-list {
-    font-size: 18px;
-    text-align: center;
-    list-style: none;
-}
-
-.team-list li {
-    margin: 10px 0;
-}
-
-/* Footer */
 footer {
-    background: #134e6f;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    margin-top: 40px;
-}
-.section {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: 0.6s ease;
+    text-align: center; padding: 20px;
+    background: #0a2a43; color: white; margin-top: 50px;
 }
 
-.section.visible {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 800px) {
+    nav ul { flex-wrap: wrap; justify-content: center; }
+    section { padding: 40px 6%; }
 }
